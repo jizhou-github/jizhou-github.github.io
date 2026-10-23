@@ -16,7 +16,9 @@
     main{margin:auto;max-width:1100px;padding:48px 24px 72px}a{color:#306e78;text-underline-offset:4px}
     .eyebrow{margin-top:56px;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
     h1{font-size:clamp(32px,5vw,54px);line-height:1.12;letter-spacing:-.035em;margin:0 0 18px;font-weight:600}
-    p{color:#59646b}video{display:block;width:100%;aspect-ratio:16/9;background:#182129;border-radius:8px;margin-top:32px}
+    p{color:#59646b}video{display:block;width:100%;aspect-ratio:16/9;background:#182129;border-radius:8px}
+    .video-toolbar{display:flex;justify-content:flex-end;margin:24px 0 10px}.sound-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:transparent;border:1px solid #9daaa8;border-radius:6px;color:#306e78;cursor:pointer}.sound-toggle:hover{background:#306e7810}.sound-toggle:focus-visible{outline:3px solid #306e78;outline-offset:3px}.sound-toggle[data-muted="true"] .sound-waves,.sound-toggle[data-muted="false"] .sound-slash{display:none}
+    .sound-toggle[hidden]{display:none}
     .note{font-size:14px;margin-top:14px}footer{margin-top:36px;border-top:1px solid #d9dedb;padding-top:18px;font-size:13px}
     a:focus-visible,video:focus-visible{outline:3px solid #306e78;outline-offset:5px}
   </style>
@@ -27,12 +29,32 @@
     <p class="eyebrow">Gallery of Fluid Motion · 2026</p>
     <h1>The Shape of Fish Wakes</h1>
     <p>Ji Zhou, Jung-Hee Seo, and Rajat Mittal<br>Johns Hopkins University</p>
-    <video controls playsinline preload="metadata" poster="/videos/fish-wakes-2026-poster.jpg" aria-label="The Shape of Fish Wakes, full film with audio">
+    <div class="video-toolbar"><button class="sound-toggle" type="button" aria-label="Unmute video" title="Unmute" data-muted="true" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-slash" d="m3 3 18 18"/><g class="sound-waves"><path d="M15 8a6 6 0 0 1 0 8"/><path d="M18 5a10 10 0 0 1 0 14"/></g></svg></button></div>
+    <video controls playsinline muted preload="metadata" poster="/videos/fish-wakes-2026-poster.jpg" aria-label="The Shape of Fish Wakes, full film with audio">
       <source src="/videos/fish-wakes-2026.mp4" type="video/mp4">
       <a href="/videos/fish-wakes-2026.mp4">Watch the film</a>
     </video>
-    <p class="note">Play with sound for the full film.</p>
+    <p class="note">Starts muted. Use the sound button to listen.</p>
     <footer><a href="/videos/fish-wakes-2026.mp4">Open video file ↗</a></footer>
   </main>
+  <script>
+    const video = document.querySelector('video');
+    const soundButton = document.querySelector('.sound-toggle');
+    const updateSoundButton = () => {
+      const muted = video.muted || video.volume === 0;
+      soundButton.dataset.muted = String(muted);
+      soundButton.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
+      soundButton.title = muted ? 'Unmute' : 'Mute';
+    };
+    soundButton.addEventListener('click', () => {
+      const enableSound = video.muted || video.volume === 0;
+      if (enableSound && video.volume === 0) video.volume = 1;
+      video.muted = !enableSound;
+      updateSoundButton();
+    });
+    video.addEventListener('volumechange', updateSoundButton);
+    soundButton.hidden = false;
+    updateSoundButton();
+  </script>
 </body>
 </html>
